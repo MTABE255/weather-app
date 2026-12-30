@@ -7,8 +7,9 @@ form.addEventListener("submit", (e) => {
     const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`);
     const data = await response.json();
     console.log(data.results[0].latitude, data.results[0].longitude);
-
+    
   }
   fetchWeather(city);
+  form.reset();
 });
   
