@@ -20,11 +20,15 @@ const weatherCodes = {
   73: "Moderate snow fall",
   75: "Dense snow fall",
   77: "Snow grains",
-  80: "Light rain showers",
+  80: "Slight rain showers",
   81: "Moderate rain showers",
-  82: "Dense rain showers",
-  86: "Light snow showers",
-  87: "Dense snow showers"
+  82: "Violent rain showers",
+  85: "Slight snow showers",
+  86: "Heavy snow showers",
+  95: "Thunderstorm",
+  96: "Thunderstorm with slight hail",
+  97: "Heavy thunderstorm",
+  99: "Thunderstorm with heavy hail"
 };
 async function fetchWeather(city) {
     
