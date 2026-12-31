@@ -12,24 +12,42 @@ body{
     font-family: Arial, sans-serif;
     color: var(--text-color);
     max-width: 100%;
+    padding:0 20px;
 }
 #weather-form{
     display: flex;
     justify-content: space-between;
-    width: 400px;
+    width:100%;
+    max-width: 400px;
     margin-bottom: 30px;
+    gap: 10px;
+}
+#weather-form button{
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
 }
 #weather-form button:hover{
     background-color: #1d4ed8;
     cursor: pointer;
+}
+#weather-form div{
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;    
+}
+#city-input{
+    flex: 1;
+    padding: 10px;
 }
 .weather-card{
     background-color: var(--card-color);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    /* margin-top: 20px; */
-    /* text-align: center; */
 }
 .temperature{
     font-size: 2em;
