@@ -31,7 +31,7 @@ const weatherCodes = {
   99: "Thunderstorm with heavy hail"
 };
 async function fetchWeather(city) {
-  const weatherSection = document.querySelector("#weather-card");
+  const weatherSection = document.querySelector("#weather-section");
   const loadingMessage = document.createElement("p");
   loadingMessage.textContent = "Loading weather data...";
   weatherSection.innerHTML = '';
@@ -50,7 +50,7 @@ async function fetchWeather(city) {
     const weatherCode = weatherData.current.weather_code;
     const weatherDescription = weatherCodes[weatherCode] || "Unknown weather";
     const weatherInfo = document.createElement("div");
-    weatherInfo.className = "weather-card-content";
+    weatherInfo.className = "weather-card";
     const cityCountryName = document.createElement("h2");
     const weatherDescriptionElement = document.createElement("p");
     weatherDescriptionElement.className = "weather-description";
