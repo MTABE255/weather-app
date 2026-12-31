@@ -1,4 +1,31 @@
 const form = document.querySelector("#weather-form");
+const weatherCodes = {
+  0: "Clear sky",
+  1: "Mainly clear",
+  2: "Partly cloudy",
+  3: "Overcast",
+  45: "Fog",
+  48: "Depositing rime fog",
+  51: "Light drizzle",
+  53: "Moderate drizzle",
+  55: "Dense drizzle",
+  56: "Light freezing drizzle",
+  57: "Dense freezing drizzle",
+  61: "Light rain",
+  63: "Moderate rain",
+  65: "Dense rain",
+  66: "Light freezing rain",
+  67: "Dense freezing rain",
+  71: "Light snow fall",
+  73: "Moderate snow fall",
+  75: "Dense snow fall",
+  77: "Snow grains",
+  80: "Light rain showers",
+  81: "Moderate rain showers",
+  82: "Dense rain showers",
+  86: "Light snow showers",
+  87: "Dense snow showers"
+};
 async function fetchWeather(city) {
     
   const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`);
@@ -7,16 +34,21 @@ async function fetchWeather(city) {
   const lon = data.results[0].longitude;
   const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code`);
   const weatherData = await weatherResponse.json();
+  const weatherCode = weatherData.current.weather_code;
+  const weatherDescription = weatherCodes[weatherCode] || "Unknown weather";
   const weatherSection = document.querySelector("#weather-section");
   const weatherInfo = document.createElement("div");
   const cityCountryName = document.createElement("h2");
+  const weatherDescriptionElement = document.createElement("p");
   const temperature = document.createElement("p");
   const windSpeed = document.createElement("p");
-  cityCountryName.textContent = `${data.results[0].name} ${data.results[0].country}`;
+  cityCountryName.textContent = `${data.results[0].name}, ${data.results[0].country}`;
+  weatherDescriptionElement.textContent = `${weatherDescription}`;
   temperature.textContent = `Temperature: ${weatherData.current.temperature_2m}°C`;
   windSpeed.textContent = `Wind Speed: ${weatherData.current.wind_speed_10m}km/h`;
   weatherSection.innerHTML = '';
   weatherInfo.appendChild(cityCountryName);
+  weatherInfo.appendChild(weatherDescriptionElement);
   weatherInfo.appendChild(temperature);
   weatherInfo.appendChild(windSpeed);
   weatherSection.appendChild(weatherInfo);
