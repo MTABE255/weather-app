@@ -37,11 +37,13 @@ body{
     display: flex;
     flex: 1;
     align-items: center;
+    min-width: 0; /* Ensures the input field can shrink properly */
     gap: 8px;    
 }
 #city-input{
     flex: 1;
     padding: 10px;
+    min-width: 0; /* Ensures the input field can shrink properly */
 }
 .weather-card{
     background-color: var(--card-color);
